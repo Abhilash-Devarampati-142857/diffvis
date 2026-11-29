@@ -41,9 +41,9 @@ def normal(
 
         if target_dim == "2d":
             ax = fig.add_subplot(111)
-            ax.plot(x, y, color=pal["line1"], label="f(x)", linewidth=2.2)
+            ax.plot(x, y, color=pal.get("line1", pal["fg"]), label="f(x)", linewidth=2.2)
             if show_slope:
-                ax.plot(x, dy_dx, "--", color=pal["line2"], label="Slope: df/dx", linewidth=1.7)
+                ax.plot(x, dy_dx, "--", color=pal.get("line2", pal["accent"]), label="Slope: df/dx", linewidth=1.7)
             if tangent_at is not None and y0 is not None and m0 is not None:
                 x_tan = np.linspace(x_range[0], x_range[1], 100)
                 y_tan = y0 + m0 * (x_tan - tangent_at)
@@ -67,13 +67,13 @@ def normal(
         else:
             ax = fig.add_subplot(111, projection="3d")
             y_axis_vals = dy_dx if show_slope else np.zeros_like(x)
-            ax.plot(x, y_axis_vals, y, color=pal["line1"], linewidth=2.2, label="Curve: (x, df/dx, f(x))")
+            ax.plot(x, y_axis_vals, y, color=pal.get("line1", pal["fg"]), linewidth=2.2, label="Curve: (x, df/dx, f(x))")
             ax.plot(
                 x,
                 y_axis_vals,
                 np.zeros_like(x),
                 "--",
-                color=pal["line2"],
+                color=pal.get("line2", pal["accent"]),
                 alpha=0.5,
                 linewidth=1.2,
                 label="z = 0 projection",
